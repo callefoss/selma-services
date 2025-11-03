@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200pt" height="1200pt" version="1.1" viewBox="0 0 1200 1200" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <clipPath id="b">
+   <path d="m222.14 222.14h699.86v755.71h-699.86z"/>
+  </clipPath>
+  <clipPath id="a">
+   <path d="m278 222.14h699.86v755.71h-699.86z"/>
+  </clipPath>
+ </defs>
+ <g clip-path="url(#b)">
+  <path transform="matrix(1.476 0 0 1.476 222.14 222.14)" d="m361 256.5c0 96.928-78.572 175.5-175.5 175.5-96.928 0-175.5-78.572-175.5-175.5 0-96.926 78.572-175.5 175.5-175.5 96.928 0 175.5 78.575 175.5 175.5" fill="none" stroke="#000" stroke-width="20"/>
+ </g>
+ <g clip-path="url(#a)">
+  <path transform="matrix(1.476 0 0 1.476 222.14 222.14)" d="m502 256.5c0 96.928-78.572 175.5-175.5 175.5-96.926 0-175.5-78.572-175.5-175.5 0-96.926 78.575-175.5 175.5-175.5 96.928 0 175.5 78.575 175.5 175.5" fill="none" stroke="#000" stroke-width="20"/>
+ </g>
+ <path transform="matrix(1.476 0 0 1.476 450.93 399.27)" d="m63 1.5009h79.998" fill="none" stroke="#000" stroke-linecap="square" stroke-width="10"/>
+ <path transform="matrix(1.476 0 0 1.476 450.93 399.27)" d="m63 273.5h79.998" fill="none" stroke="#000" stroke-linecap="square" stroke-width="10"/>
+ <path transform="matrix(1.476 0 0 1.476 450.93 399.27)" d="m44.001 246.5h116" fill="none" stroke="#000" stroke-linecap="square" stroke-width="10"/>
+ <path transform="matrix(1.476 0 0 1.476 450.93 399.27)" d="m23.001 219.5h156" fill="none" stroke="#000" stroke-linecap="square" stroke-width="10"/>
+ <path transform="matrix(1.476 0 0 1.476 450.93 399.27)" d="m9.0011 192.5h181" fill="none" stroke="#000" stroke-linecap="square" stroke-width="10"/>
+ <path transform="matrix(1.476 0 0 1.476 450.93 399.27)" d="m1.0008 165.5h199" fill="none" stroke="#000" stroke-linecap="square" stroke-width="10"/>
+ <path transform="matrix(1.476 0 0 1.476 450.93 399.27)" d="m3.7807e-4 138.5h201" fill="none" stroke="#000" stroke-linecap="square" stroke-width="10"/>
+ <path transform="matrix(1.476 0 0 1.476 450.93 399.27)" d="m1.0008 111.5h197" fill="none" stroke="#000" stroke-linecap="square" stroke-width="10"/>
+ <path transform="matrix(1.476 0 0 1.476 450.93 399.27)" d="m7.0004 84.501h188" fill="none" stroke="#000" stroke-linecap="square" stroke-width="10"/>
+ <path transform="matrix(1.476 0 0 1.476 450.93 399.27)" d="m23.001 57.501h161" fill="none" stroke="#000" stroke-linecap="square" stroke-width="10"/>
+ <path transform="matrix(1.476 0 0 1.476 450.93 399.27)" d="m34 30.499h134" fill="none" stroke="#000" stroke-linecap="square" stroke-width="10"/>
+</svg>

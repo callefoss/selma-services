@@ -1,0 +1,212 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    {% static 'images/back1.jpg' as background_image_url %}
+    
+    <div x-data="{ home: true, comprehensive: false, move: false, serviceSelection: 'home' }" class="container mx-auto md:px-4 md:py-6">
+        <div class="hidden md:block absolute top-0 left-0 -z-10 w-screen h-[900px] bg-cover bg-no-repeat bg-center"
+             x-bind:style="home ? 'background-image: url({% static 'images/back1.jpg' %});' : ''">
+        </div>
+        <div class="hidden md:block absolute top-0 left-0 -z-10 w-screen h-[900px] bg-cover bg-no-repeat bg-center"
+             x-bind:style="comprehensive ? 'background-image: url({% static 'images/back2.jpg' %});' : ''">
+        </div>
+        <div class="hidden md:block absolute top-0 left-0 -z-10 w-screen h-[900px] bg-cover bg-no-repeat bg-center"
+             x-bind:style="move ? 'background-image: url({% static 'images/back3.jpg' %});' : ''">
+        </div>
+
+
+            <div class="container flex md:flex-row mx-auto md:mt-10 space-y-0 md:space-y-0">
+                <div class="w-full md:w-1/2">
+                    <div class="bg-menuAltBg opacity-90 border-b border-gray100 rounded-t-md">
+                        <ul class="flex justify-between mx-auto cursor-pointer md:mt-4">
+                            <li  class="box-content flex flex-col-1 items-center justify-center w-1/3 p-2 m-2">
+                                <div x-on:click="home = true, comprehensive = false, move = false, serviceSelection = 'home'">
+                                    <img src="{% static 'images/mop.svg' %}" alt="Hemstädning" height="36px" width="36px" class='mx-auto'></img>
+                                    <p class='text-xs text-center mt-2 text-textTitle'>Hemstädning</p>
+                                    <div class="h-[2px] mt-1 transition duration-1000 ease-in transform " x-bind:class="home ? 'border border-black' : ''"></div>
+                                </div>
+                            </li>
+                            <li class="box-content flex flex-col-1 items-center justify-center w-1/3 p-2 m-2">
+                                <div x-on:click="home = false, comprehensive = true, move = false, serviceSelection = 'comprehensive'">
+                                    <img src="{% static 'images/cleaning.svg' %}" alt="Storstädning" height="36px" width="36px" class='mx-auto'></img>
+                                    <p class='text-xs text-center mt-2'>Storstädning</p>
+                                    <div class="h-[2px] mt-1 transition duration-1000 ease-in transform" x-bind:class="comprehensive ? 'border border-black' : ''"></div>
+                                </div>
+                            </li>
+                            <li class="box-content flex flex-col-1 items-center justify-center w-1/3 p-2 m-2">
+                                <div x-on:click="home = false, comprehensive = false, move = true, serviceSelection = 'move'">
+                                    <img src="{% static 'images/truck.svg' %}" alt="Flyttstädning" height="36px" width="36px" class='mx-auto'></img>
+                                    <p class='text-xs text-center mt-2'>Flyttstädning</p>
+                                    <div class="h-[2px] mt-1 transition duration-1000 ease-in transform" x-bind:class="move ? 'border border-black' : ''"></div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white opacity-90 p-4 md:p-8 mb-4 rounded-b-md">
+                        <h1 x-show="home" class='text-xl md:text-4xl font-bold font-vidaloka text-textTitle'>Boka en högkvalitativ hemstädning med Selma idag!</h1>
+                        <h1 x-show="comprehensive" class='text-xl md:text-4xl font-bold font-vidaloka text-textTitle'>Boka en högkvalitativ storstädning med Selma idag!</h1>
+                        <h1 x-show="move" class='text-xl md:text-4xl font-bold font-vidaloka text-textTitle'>Boka en högkvalitativ flyttstädning med Selma idag!</h1>
+                        <p class='mt-2 font-light'>Med våra tjänster garanterar vi:</p>
+                        <div class="relative pl-9 mt-4 opacity-100">
+                            <dt class="inline text-gray-900">
+                            <svg class="absolute left-1 top-0 h-5 w-5" fill="none" stroke-width="1.5" viewBox="0 0 20 20" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                                </svg>
+                                <p class='hidden md:block'>Hög kvalitet : <span class='font-thin'>Vår personal utgörs av erfarna och hängivna entreprenörer som levererar städtjänster av högsta kvalitet.</span></p>
+                                <p class="md:hidden font-thin">Hög kvalitet</p>
+                            </dt>
+                        </div>
+
+                        <div class="relative pl-9 mt-4">
+                            <dt class="inline text-gray-900">
+                                <svg class="absolute left-1 top-0 h-5 w-5" fill="none" stroke-width="1.5" viewBox="0 0 20 20" stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                                </svg>
+                                <p class='hidden md:block'>Full trygghet: <span class='font-thin'>Vi säkerställer att varje städuppdrag utförs med största noggrannhet och respekt för ditt hem.</span></p>
+                                <p class="md:hidden font-thin">Full trygghet</p>
+                            </dt>
+                        </div>
+
+                        <form x-data="{ search: '', show: true, loading: false, zip: '', city: '',
+                                get remaining() {
+                                    return this.search.length
+                                }
+                            }" method='GET' action={% url 'booking:book' %} autoComplete="off">
+                            <div class="my-6 w-full md:w-1/2">
+                                <input type="text" id="table-search" class="bg-gray50 border border-gray300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"
+                                       x-model="search"
+                                       placeholder="Postnummer"
+                                       x-on:click="show = true"
+                                       required
+                                       aria-label="Text input with button"
+                                       aria-describedby="buttonAfter"
+                                       name="q"
+                                       hx-trigger="keyup changed delay:500ms"
+                                       hx-target="#zipResults"
+                                       hx-indicator="#indicator"
+                                       hx-get="{% url 'booking:search-zip' %}">
+
+                                <div class="absolute mt-1 p-2 bg-white shadow-lg rounded-bl rounded-br max-h-36 overflow-y-auto" id="zipResults"></div>
+                                <input type="text" name="zip_code" hidden x-bind:value="zip">
+                                <input type="text" name="city" hidden x-bind:value="city">
+                                <input type='text' name="service_selection" hidden x-bind:value="serviceSelection" readOnly>
+
+                            </div>
+
+                            <button type='submit'
+                                    x-bind:disabled="show"
+                                    class='inline-flex w-full justify-center items-center px-3 py-2 text-sm font-medium text-white bg-primary rounded-md hover:bg-primaryLight'
+                                    x-on:click="loading=true; document.getElementById('form').submit();">
+
+                                    <svg x-show="loading" role="status" class="inline w-4 h-4 mr-3 text-gray-200 animate-spin" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
+                                        <path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="#1C64F2"/>
+                                    </svg>
+                                Skicka
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="md:flex items-center w-1/2 hidden mx-6">
+                    <div class="mb-32 px-12">
+                        <h1 class='text-6xl font-vidaloka font-bold text-white'>Återuppfinner städbranchen</h1>
+                        <h3 class='text-xl font-light text-white pt-6'>Utförande av städtjänster på vår plattform möjliggör dubbelt så hög ersättning jämfört med anställning på ett traditionellt städbolag. Detta leder till låg personalomsättning vilket gör att du får service från samma personal som säkerställer hög kvalitet och trygghet för dig som kund.</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:hidden py-2 px-4 mx-auto">
+                <h1 class='text-4xl text-center font-bold font-vidaloka '>Återuppfinner städbranchen</h1>
+                <h3 class='text-xl font-light text-center text-gray pt-6'>Utförande av städtjänster på vår plattform möjliggör dubbelt så hög ersättning jämfört med anställning på ett traditionellt städbolag. Detta leder till låg personalomsättning vilket gör att du får service från samma personal som säkerställer hög kvalitet och trygghet för dig som kund.</h3>
+            </div>
+        </div>
+        <section class="bg-white">
+            <div class="py-8 px-12 mx-auto max-w-screen-xl sm:py-16 lg:px-6 border-b border-gray200">
+            <h2 class="mb-4 text-4xl font-vidaloka text-center tracking-tight font-bold text-textTitle">Affärsmodell</h2>
+                <h3 class='text-xl font-light text-center text-gray'>
+                Vår affärsmodell är inriktad på att omvandla de som idag står på sidan av och saknar möjligheter till framgångsrika entreprenörer. Selma öppnar dörren till företagande för en grupp som är betydligt underrepresenterad i detta fält - utlandsfödda kvinnor. Vi ger dessa kvinnor en unik möjlighet att driva och utveckla sina egna företag.
+                </h3>
+            </div>
+        </section>
+
+        <section class="bg-white">
+            <div class="py-8 px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6">
+                <div class="mb-8 lg:mb-16">
+                    <h2 class="mb-4 text-4xl font-vidaloka text-center tracking-tight font-bold text-textTitle">Så bokar du vår städtjänst</h2>
+                    <p class="text-gray text-center sm:text-xl font-light">Välj vilken typ av städning du vill ha - oavsett det gäller regelbunden veckostädning eller något annat.</p>
+                </div>
+                <div class="space-y-8 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-12 md:space-y-0">
+                <div>
+                        <div class="flex justify-center text-center items-center mb-4 w-full rounded-full">
+                            <img src="{% static 'images/choose.svg' %}" alt='Välj städ' width="128px" height="128px" />
+                        </div>
+                        <h3 class="mb-2 text-xl text-textTitle text-center font-bold">Välj städning</h3>
+                        <p class="text-textSubTitle font-light text-center">Specificera din städyta samt hur ofta och när du önskar att städningen ska utföras.</p>
+                    </div>
+                    <div>
+                        <div class="flex justify-center text-center items-center mb-4 w-full rounded-full">
+                            <img src="{% static 'images/matching.svg' %}" alt='Selma Matchning' width="128px" height="128px" />
+                        </div>
+                        <h3 class="mb-2 text-xl text-primary text-center font-bold">Matchning</h3>
+                        <p class="text-textSubTitle font-light text-center">Vi matchar dig med en entreprenör från Selma Services baserat på ditt unika städuppdrag och din geografiska placering.</p>
+                    </div>
+                    <div>
+                        <div class="flex justify-center text-center items-center mb-4 w-full rounded-full">
+                            <img src="{% static 'images/invoice.svg' %}" alt='Pay later' width="128px" height="128px" />
+                        </div>
+                        <h3 class="mb-2 text-xl text-primary text-center font-bold">Betala senare</h3>
+                        <p class="text-textSubTitle font-light text-center">Betalning sker efter första städtillfället är utfört. Vi är måna om att ni är nöjda med Selmas städtjänster och tar därför inte betalt innan tjänsten är utförd.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="flex bg-primary mx-auto pl-6 md:pl-20">
+            <div class="grid md:grid-cols-2 w-full">
+                <div class='md:min-w-1/2 min-w-full mx-auto mt-20'>
+                    <div class="md:block flex justify-center mx-auto">
+                        <h1 class='text-4xl md:text-6xl font-vidaloka font-bold text-white'>Varför Selma?</h1>
+                    </div>
+
+                    <div class="flex mx-auto mt-20">
+                        <img src="{% static 'images/entrepreneur.svg' %}" width="80px" height="80px" alt='Skapar Entrerenörer'></img>
+                        <div class='block mx-8'>
+                            <h1 class='text-2xl md:text-2xl font-medium text-white'>Skapar entreprenörer</h1>
+                            <p class='text-gray50 font-light mt-2'>Selma Services arbetar aktivt för att öka möjligheterna för en av samhällets mest sårbara grupper</p>
+                        </div>
+                    </div>
+
+                    <div class="flex mx-auto mt-20">
+                        <Image src="{% static 'images/phone.svg' %}" width="80px" height="80px" alt='Alltid nåbara'></Image>
+                        <div class='block mx-8'>
+                            <h1 class='text-2xl md:text-2xl font-medium text-white'>Alltid nåbara</h1>
+                            <p class='text-gray50 font-light mt-2'>Aktiv kundsupport med snabb feedback och stöd</p>
+                        </div>
+                    </div>
+
+                    <div class="flex mx-auto mt-20">
+                        <Image src="{% static 'images/safety.svg' %}" width="80px" height="80px" alt='Skapar Entrerenörer'></Image>
+                        <div class='block mx-8'>
+                            <h1 class='text-2xl md:text-2xl font-medium text-white'>Trygghet för ditt hem</h1>
+                            <p class='text-gray50 font-light mt-2'>Försäkrad tjänst med rutinerad personal</p>
+                        </div>
+                    </div>
+
+                    <div class="flex mx-auto my-20">
+                        <Image src="{% static 'images/development.svg' %}" width="80px" height="80px" alt='Skapar Entrerenörer'></Image>
+                        <div class='block mx-8'>
+                            <h1 class='text-2xl md:text-2xl font-medium text-white'>Ständig förbättring av tjänster och utveckling</h1>
+                            <p class='text-gray50 font-light mt-2'>Lyhörd och feedback-driven kundupplevelse för bästa kvalitet</p>
+                        </div>
+                    </div>
+
+                </div>
+                <div class='hidden md:block relative min-w-1/2'>
+                    <img fill="true" src="{% static 'images/vacuum.webp' %}" alt='vacuum'></img>
+                </div>
+            </div>
+        </div>
+    
+{% endblock %}

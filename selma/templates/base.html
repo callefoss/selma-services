@@ -1,0 +1,213 @@
+{% load static i18n compress %}<!DOCTYPE html>
+{% load socialaccount %}
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>{% block title %}Selma{% endblock title %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Selma - Återuppfinner städbranchen">
+    <meta name="keywords" content="Städning, hemstäd, städtjänst, städtjänster">
+    <meta name="author" content="Carl-Johan Foss">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="icon" href="{% static 'images/favicon.png' %}">
+
+    {% block css %}
+    <!-- Your stuff: Third-party CSS libraries go here -->
+    <link href="https://fonts.googleapis.com/css2?family=Vidaloka&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Vidaloka&display=swap" rel="stylesheet" />
+    
+    <!-- This file stores project-specific CSS -->
+    {% compress css %}
+        <link href="{% static 'css/output.css' %}" rel="stylesheet">
+    {% endcompress %}
+    {% endblock %}
+    <!-- Le javascript
+    ================================================== -->
+    {# Placed at the top of the document so pages load faster with defer #}
+    {% block javascript %}
+        <!-- Your stuff: Third-party javascript libraries go here -->
+        <script src="https://unpkg.com/htmx.org@1.9.6" integrity="sha384-FhXw7b6AlE/jyjlZH5iHa/tTe9EpJ1Y55RjcgPbjeWMskSxZt1v9qkxLJWNJaGni" crossorigin="anonymous"></script>
+        <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+        <!-- place project specific Javascript in this file -->
+        {% compress js %}
+            <script defer src="{% static 'js/project.js' %}"></script>
+        {% endcompress %}
+        <!-- Facebook Pixel Code -->
+        <script>
+            !function(f,b,e,v,n,t,s)
+            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+            n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t,s)}(window,document,'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+             fbq('init', '282288461066284'); 
+            fbq('track', 'PageView');
+            </script>
+            <noscript>
+             <img height="1" width="1" 
+            src="https://www.facebook.com/tr?id=282288461066284&ev=PageView
+            &noscript=1"/>
+        </noscript>
+        <!-- End Facebook Pixel Code -->
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-QW8N8NY211"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-QW8N8NY211');
+        </script>
+        <!-- End Google tag (gtag.js) -->
+    {% endblock javascript %}
+</head>
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+
+<nav class="sticky top-0 z-10 mx-auto p-2 md:p-6 bg-menuBarBg border-b border-gray100">
+        <div class="flex items-center justify-between">
+
+            <div class="flex lg:flex-1">
+                <a href="/"><img src="{% static 'images/logo.svg' %}" height="40px" width="40px" alt="Selma Services" class="ml-2 mr-2 md:mr-6" /></a>
+                <p class="text-primary mt-2 ml-2 md:hidden">Selma</p>
+                <div class="hidden md:flex space-x-6 text-menuItem text-lg font-light">
+                    <a href="{% url 'core:home' %}" class="hover:text-menuItemHover p-1">Hem</a>
+                    <a href="{% url 'core:about' %}" class="hover:text-menuItemHover p-1">Om oss</a>
+                    <a href="{% url 'core:contact' %}" class="hover:text-menuItemHover p-1">Företag</a>
+                </div>
+            </div>
+
+            <div class="hidden md:flex">
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'account_logout' %}" class="hover:text-menuItemHover p-1">Logga ut</a>
+                {% else %}
+                {% if ACCOUNT_ALLOW_REGISTRATION %}
+                    <a href="{% provider_login_url 'google' %}"
+                       class="inline-flex items-center px-6 py-2 text-sm font-medium text-center text-white bg-secondary rounded-lg hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green300">
+                        Login
+                    </a>
+                {% endif %}
+                {% endif %}
+            </div>
+            <!-- Hamburger Icon -->
+            <button id="menu-btn" class="block hamburger md:hidden focus:outline-none mt-3 mr-2">
+                <span class="hamburger-top"></span>
+                <span class="hamburger-middle"></span>
+                <span class="hamburger-bottom"></span>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden">
+            <div id="menu" class="absolute flex-col items-center hidden self-end py-8 mt-10 space-y-6 font-bold bg-white sm:w-auto sm:self-center left-6 right-6 drop-shadow-md">
+                <a href="{% url 'core:home' %}" class="hover:text-menuItemHover p-1">Hem</a>
+                <a href="{% url 'core:about' %}" class="hover:text-menuItemHover p-1">Om oss</a>
+                <a href="{% url 'core:contact' %}" class="hover:text-menuItemHover p-1">Företag</a>
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'account_logout' %}" class="hover:text-menuItemHover p-1">Logga ut</a>
+                {% else %}
+                {% if ACCOUNT_ALLOW_REGISTRATION %}
+                    <a href="{% provider_login_url 'google' %}"
+                       class="inline-flex items-center px-6 py-2 text-sm font-medium text-center text-white bg-secondary rounded-lg hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green300">
+                        Login
+                    </a>
+                {% endif %}
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-dismissible {% if message.tags %}alert-{{ message.tags }}{% endif %}">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      {% block content %}
+        <p>Use this document as a way to quick start any new project.</p>
+      {% endblock content %}
+    
+    <footer class="p-6 bg-gray50">
+        <div class="container flex flex-col-reverse justify-between py-10 mx-auto space-y-8 md:flex-row md:space-y-0">
+            <div class="flex flex-col items-center justify-between space-y-12 md:flex-col md:space-y-4 md:items-start">
+
+                <div class="hidden md:block">
+                    <img src="{% static 'images/logo_footer.svg' %}" height="40px" width="40px" alt="Selma Services" /></div>
+                    <div class="flex justify-center space-x-4">
+                        <a href="#">
+                            <svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 48 48" width="36px" height="36px"><path fill="#6b7280" d="M42,12.429c-1.323,0.586-2.746,0.977-4.247,1.162c1.526-0.906,2.7-2.351,3.251-4.058c-1.428,0.837-3.01,1.452-4.693,1.776C34.967,9.884,33.05,9,30.926,9c-4.08,0-7.387,3.278-7.387,7.32c0,0.572,0.067,1.129,0.193,1.67c-6.138-0.308-11.582-3.226-15.224-7.654c-0.64,1.082-1,2.349-1,3.686c0,2.541,1.301,4.778,3.285,6.096c-1.211-0.037-2.351-0.374-3.349-0.914c0,0.022,0,0.055,0,0.086c0,3.551,2.547,6.508,5.923,7.181c-0.617,0.169-1.269,0.263-1.941,0.263c-0.477,0-0.942-0.054-1.392-0.135c0.94,2.902,3.667,5.023,6.898,5.086c-2.528,1.96-5.712,3.134-9.174,3.134c-0.598,0-1.183-0.034-1.761-0.104C9.268,36.786,13.152,38,17.321,38c13.585,0,21.017-11.156,21.017-20.834c0-0.317-0.01-0.633-0.025-0.945C39.763,15.197,41.013,13.905,42,12.429"/></svg>
+                        </a>
+                        <a href="https://www.linkedin.com/company/selma-services-ab/ ">
+                            <svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 48 48" width="36px" height="36px"><path fill="#6b7280" d="M42,37c0,2.762-2.238,5-5,5H11c-2.761,0-5-2.238-5-5V11c0-2.762,2.239-5,5-5h26c2.762,0,5,2.238,5,5V37z"/><path fill="#FFF" d="M12 19H17V36H12zM14.485 17h-.028C12.965 17 12 15.888 12 14.499 12 13.08 12.995 12 14.514 12c1.521 0 2.458 1.08 2.486 2.499C17 15.887 16.035 17 14.485 17zM36 36h-5v-9.099c0-2.198-1.225-3.698-3.192-3.698-1.501 0-2.313 1.012-2.707 1.99C24.957 25.543 25 26.511 25 27v9h-5V19h5v2.616C25.721 20.5 26.85 19 29.738 19c3.578 0 6.261 2.25 6.261 7.274L36 36 36 36z"/></svg>
+                        </a>
+                        <a href="#">
+                            <svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 48 48" width="36px" height="36px"><path fill="#6b7280" d="M24 5A19 19 0 1 0 24 43A19 19 0 1 0 24 5Z"/><path fill="#fff" d="M26.572,29.036h4.917l0.772-4.995h-5.69v-2.73c0-2.075,0.678-3.915,2.619-3.915h3.119v-4.359c-0.548-0.074-1.707-0.236-3.897-0.236c-4.573,0-7.254,2.415-7.254,7.917v3.323h-4.701v4.995h4.701v13.729C22.089,42.905,23.032,43,24,43c0.875,0,1.729-0.08,2.572-0.194V29.036z"/></svg>
+                        </a>
+                    </div>
+                    <div class="mx-auto md:my-6 text-center text-xs text-gray400">
+                        Copyright &copy; Selma AB 2023, All Rights Reserved
+                    </div>
+                </div>
+                <div class="flex flex-col-reverse md:flex-row justify-around md:space-x-32">
+
+                    <div class="flex flex-col space-y-3 text-textSubTitle text-sm max-w-1/4">
+                        <p class="mb-2 font-bold">Location</p>
+                        <div class="flex space-x-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                            </svg>
+                            <p class="px-2 font-light">Skånegatan 57A, 117 25 Stockholm, Sweden</p>
+                        </div>
+                        <div class="flex">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                            </svg>
+                            <a href="mailto:info@selmaservices.se"><p class="px-2 font-light">info@selmaservices.se</p></a>
+                        </div>
+                        <div class="flex">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                            </svg>
+                            <p class="px-2 font-light">076-2823108</p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between md:space-x-4">
+                        <div class="flex flex-col space-y-3 text-textSubTitle text-sm sm:pr-6">
+                            <p class="mb-2 font-bold">Support</p>
+                            <a href="/contact" class="font-light hover:text-brightRed">Kontakta oss</a>
+                        </div>
+                        <div class="flex flex-col space-y-3 text-textSubTitle text-sm">
+                            <p class="mb-2 font-bold">Company</p>
+                            <a href="/about" class="font-light hover:text-brightRed">Om</a>
+                            <a href="/#services" class="font-light hover:text-brightRed">Services</a>
+                        </div>
+
+                    </div>
+                    
+            </div>
+        </div>
+</footer>
+
+
+    {% block modal %}{% endblock modal %}
+
+    {% block inline_javascript %}
+    {% comment %}
+    Script tags with only code, no src (defer by default). To run
+    with a "defer" so that you run inline code:
+    <script>
+      window.addEventListener('DOMContentLoaded', () => {/* Run whatever you want */});
+    </script>
+    {% endcomment %}
+    {% endblock inline_javascript %}
+  </body>
+</html>

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<section id="contact">
+        <div class="isolate bg-white py-2 px-6 sm:py-6 lg:px-8">
+            <form class="mx-auto mt-16 max-w-xl sm:my-20" method="POST">
+                {% csrf_token %}
+            <div class="mx-auto max-w-2xl text-center pb-8">
+                <h2 class="text-3xl font-bold tracking-tight text-primaryText sm:text-4xl">Kontakta oss</h2>
+                <p class="mt-2 text-lg leading-8 text-primaryText">Skicka oss ett meddelande så hör vi av oss inom kort</p>
+              </div>
+
+            <div class="grid grid-cols-1 gap-y-6 gap-x-8 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="first_name" class="block mb-2 text-sm font-medium text-primary">Förnamn</label>
+                  <div class="mt-2.5">
+                    <input type="text" required name="first_name" id="first_name" autoComplete="given-name" class="bg-gray50 border border-gray300 text-primary text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5" />
+                  </div>
+                </div>
+                <div>
+                  <label htmlFor="last-name" class="block mb-2 text-sm font-medium text-primary">Efternamn</label>
+                  <div class="mt-2.5">
+                    <input type="text" required name="last_name" id="last_name" autoComplete="family-name" class="bg-gray50 border border-gray300 text-primary text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5" />
+                  </div>
+                </div>
+                <div class="sm:col-span-2">
+                  <label htmlFor="company" class="block mb-2 text-sm font-medium text-primary">Företag</label>
+                  <div class="mt-2.5">
+                    <input type="text" name="company" id="company" autoComplete="organization" class="bg-gray50 border border-gray300 text-primary text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5" />
+                  </div>
+                </div>
+                <div class="sm:col-span-2">
+                  <label htmlFor="email" class="block mb-2 text-sm font-medium text-primary">E-post</label>
+                  <div class="mt-2.5">
+                    <input type="email" required name="email" id="email" autoComplete="email" class="bg-gray50 border border-gray300 text-primary text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5" />
+                  </div>
+                </div>
+                
+                <div class="sm:col-span-2">
+                  <label htmlFor="message" class="block mb-2 text-sm font-medium text-primary">Meddelande</label>
+                  <div class="mt-2.5">
+                    <textarea name="message" required id="message" rows={4} class="bg-gray50 border border-gray300 text-primary text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"></textarea>
+                  </div>
+                </div>
+                
+              </div>
+              <div class="my-10">
+                <button type="submit" class="block w-full rounded-md bg-primary px-3.5 py-2.5 text-center text-sm font-semibold text-white shadow-sm hover:bg-red-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ed-600">Skicka</button>
+              </div> 
+        </form>
+        </div>
+</section>
+{% endblock %}

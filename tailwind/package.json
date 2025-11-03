@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "build": "tailwindcss -i ./src/input.css -o ../selma/static/css/output.css",
+    "watch": "tailwindcss -i ./src/input.css -o ../selma/static/css/output.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.3.3"
+  }
+}

@@ -1,0 +1,97 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [
+      '../selma/templates/**/*.html',
+  ],
+  theme: {
+    screens: {
+      xs: '360px',
+      sm: '480px',
+      md: '768px',
+      lg: '976px',
+      xl: '1440px',
+    },
+    colors: {
+      primary: '#1D3124',
+      primaryLight: '#335740',
+      primaryDark: '#18291E',
+      secondary: '#E59560',
+      secondaryLight: '#E9A578',
+      secondaryDark: '#DF7B39',
+      menuBarBg: '#F6F4E8',
+      menuBarBorder: '#F6F4E8',
+      menuAltBg: '#BACEC1',
+      menuAltBorder: '#BACEC1',
+      menuItem: 'black',
+      menuItemHover: '#6b7280',
+      formLabel: '#111827',
+      formText: '',
+      formPlaceHolder: '',
+      formBorder: '#d1d5db',
+      formBorderFocus: '#d1d5db',
+      formBg: '#d1d5db',
+      textTitle: '#1f2937',
+      textSubTitle: '#6b7280',
+      transparent: 'transparent',
+      white: 'white',
+      black: 'black',
+      gray: '#6b7280',
+      gray950: '#030712',
+      gray900: '#111827',
+      gray800: '#1f2937',
+      gray700: '#374151',
+      gray600: '#4b5563',
+      gray500: '#6b7280',
+      gray400: '#9ca3af',
+      gray300: '#d1d5db',
+      gray200: '#e5e7eb',
+      gray100: '#f3f4f6',
+      gray50: '#f9fafb',
+      green100: '#dcfce7',
+      green200: '#bbf7d0',
+      green300: '#86efac',
+      green400: '#4ade80',
+      green500: '#22c55e',
+      green600: '#16a34a',
+      green700: '#15803d',
+      green800: '#166534',
+      red100: '#fee2e2',
+      red200: '#fecaca',
+      red300: '#fca5a5',
+      red400: '#f87171',
+      red500: '#ef4444',
+      red600: '#dc2626',
+      red700: '#b91c1c',
+      red800: '#991b1b',
+      yellow100: '#fef9c3',
+      yellow700: '#a16207',
+      sky100: '#e0f2fe',
+      sky700: '#0369a1',
+    },
+    extend: {
+      backgroundImage: {
+        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+        'gradient-conic':
+          'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
+      },
+      fontFamily: {
+        vidaloka: ["Vidaloka"],
+        sans:["Roboto"],
+      },
+      // that is animation class
+      animation: {
+        fade: 'fadeOut 1s ease-in-out',
+      },
+
+      // that is actual animation
+      keyframes: theme => ({
+        fadeOut: {
+          '0%': { opacity: 0 },
+          '100%': { opacity: 100 },
+        },
+      }),
+    },
+  },
+  plugins: [],
+}
+

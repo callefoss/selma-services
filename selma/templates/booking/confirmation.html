@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load booking_extras %}
+{% block content %}
+    <div class="container flex mx-auto p-8 justify-center mt-8">
+                <div class="grid-cols-1 text-center">
+                    <h3 class="text-4xl font-vidaloka font-bold">Stort tack för din bokning! </h3>
+                    <h3 class="text-large font-light mt-2 text-gray">Någon från teamet kommer att kontakta er snarast för att bekräfta första städpasset </h3>
+                    <h3 class="text-medium font-light text-gray">Notera att kontraktskrivning sker efter första städingstillfället</h3>
+
+                </div>
+                
+            </div>
+
+            <div class="container mx-auto md:p-12 flex justify-center">
+                <div class="md:w-1/2">
+                    <div class="border border-gray300 rounded-xl shadow m-8 p-4">
+                        <div class="flex flex-row">
+                            <div class="basis-3/4">
+                                <p class="text-md text-textTitle my-2">Bokningsbekräftelse</p>
+                                <h3 class="md:text-4xl font-semibold">{{ object.net_customer_inv_amt }} kr / månad</h3>
+                                <p class="text-sm text-gray500">Bokningsdatum: {{ object.created_datetime|local_dt }}</p>
+                            </div>
+                            <div class="animate-fade">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="#15803d" class="w-12 h-12 md:w-32 md:h-32">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <hr class="my-4 border-gray500"></hr>
+                        {% comment %}<div class="flex">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#f0a0f0" class="w-6 h-6">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M9 8.25H7.5a2.25 2.25 0 00-2.25 2.25v9a2.25 2.25 0 002.25 2.25h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25H15M9 12l3 3m0 0l3-3m-3 3V2.25" />
+                            </svg>
+                            <p class="text-sm text-gray-500 mt-1">Ladda ner faktura</p>
+                        </div>{% endcomment %}
+                        <div class="flex flex-row justify-between mt-4">
+                            <p class="text-sm text-gray500">Första Städning:</p>
+                            <p class="text-sm text-black">{{ object.request_datetime|local_dt }}</p>
+                        </div>
+                        <div class="flex flex-row justify-between mt-4">
+                            <p class="text-sm text-gray500">Upprepas:</p>
+                            <p class="text-sm text-black">{{ object.frequency|frequency_description }}</p>
+                        </div>
+                        <div class="flex flex-row justify-between">
+                            <p class="text-sm text-gray500">Bok ref:</p>
+                            <p class="text-sm text-gray-500">{{ object.reference }}</p>
+                        </div>
+                        <div class="flex flex-row justify-between">
+                            <p class="text-sm text-gray500">Adress:</p>
+                            <p class="text-sm text-black">{{ object.address }}, {{ object.city }}</p>
+                        </div>
+                        
+                    </div>
+                </div> 
+            </div>
+{% endblock %}

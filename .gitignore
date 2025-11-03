@@ -1,0 +1,4 @@
+/credentials/
+.env
+cloud-sql-proxy
+/tailwind/node_modules/

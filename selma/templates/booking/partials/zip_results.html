@@ -1,0 +1,7 @@
+{% for zip in zip_results %}
+    <p x-show="show"
+       x-on:click="search = '{{ zip.zip_code }} - {{ zip.city }}',
+                   show = ! show,
+                   city = '{{ zip.city }}',
+                   zip = '{{ zip.zip_code }}'">{{ zip.zip_code }} - {{ zip.city }}</p>
+{% endfor %}

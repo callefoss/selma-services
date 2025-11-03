@@ -1,0 +1,149 @@
+<div class="flex mt-12" id="calendar" hx-swap-oob="true">
+
+    <div class="flex-none w-4">
+        <div hx-get="{% url 'booking:calendar' back_date %}"
+             class="cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" class="w-6 h-6 mt-5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 12h-15m0 0l6.75 6.75M4.5 12l6.75-6.75" />
+            </svg>
+        </div>
+    </div>
+
+    <div class="grow">
+
+        <div class="flex justify-center space-x-4">
+            <div class="inline-flex -space-x-px text-xs">
+                {% if first_date.past %}
+                <div className='md:w-24'>
+                    <div class="md:px-6 md:py-4 p-1 ml-0 cursor-default leading-tight text-blue-500 border border-gray300 rounded-l-lg">
+                    <div class='text-center text-gray200 font-bold'>{{ first_date.day }}</div>
+                    <div class='text-center text-gray200'>{{ first_date.date_display }}</div>
+                    </div>
+                </div>
+            {% else %}
+                    <div className='md:w-24'>
+                    <div x-on:click="selectedDate = '{{ object.date_display }}'"
+                         class="md:px-6 md:py-4 p-1 ml-0 cursor-pointer leading-tight text-blue-500 border border-gray300 rounded-l-lg hover:bg-gray100">
+                    <div class='text-center text-primary font-bold'>{{ first_date.day }}</div>
+                    <div class='text-center text-gray500'>{{ first_date.date_display }}</div>
+                    </div>
+                </div>
+            {% endif %}
+
+                {% for object in middle_date %}
+                    {% if object.past %}
+                        <div class="md:px-6 md:py-4 p-1 cursor-default leading-tight text-gray500 border border-gray300">
+                            <div class='text-center text-gray200 font-bold'>{{ object.day }}</div>
+                            <div class='text-center text-gray200'>{{ object.date_display }}</div>
+                        </div>
+                    {% else %}
+                        <div x-on:click="selectedDate = '{{ object.date_display }}'"
+                             class="md:px-6 md:py-4 p-1 cursor-pointer leading-tight text-blue-500 border border-gray300 hover:bg-gray100"
+                             :class="selectedDate == '{{ object.date_display }}' ? 'bg-gray100' : ''"
+                        >
+                            <div class='text-center text-primary font-bold'>{{ object.day }}</div>
+                            <div class='text-center text-gray500'>{{ object.date_display }}</div>
+                        </div>
+                    {% endif %}
+
+                {% endfor %}
+                {% if last_date.past %}
+                 <div class="md:px-6 md:py-4 p-1 ml-0 cursor-default leading-tight text-primary border border-gray300 rounded-r-lg hover:bg-gray100">
+                     <div class='text-center text-gray200 font-bold'>{{ last_date.day }}</div>
+                     <div class='text-center text-gray200'>{{ last_date.date_display }}</div>
+                 </div>
+                {% else %}
+                    <div x-on:click="selectedDate = '{{ last_date.date_display }}'"
+                         class="md:px-6 md:py-4 p-1 ml-0 cursor-pointer leading-tight text-primary border border-gray300 rounded-r-lg hover:bg-gray100">
+                     <div class='text-center text-primary font-bold'>{{ last_date.day }}</div>
+                     <div class='text-center text-gray500'>{{ last_date.date_display }}</div>
+                 </div>
+                {% endif %}
+            </div>
+        </div>
+
+
+
+        {# Hourly Objects #}
+        <div class="flex flex-col items-center py-12">
+            <div class="flex flex-wrap text-xs my-2 md:-space-x-px">
+                <div x-on:click="selectedTime = '{{ l1_first }}'"
+                     class="px-2 py-4 m-1 md:m-0 cursor-pointer leading-tight text-primary border border-gray300 md:rounded-l-lg hover:bg-gray100"
+                     :class="selectedTime == '{{ l1_first }}' ? 'bg-gray100' : ''"
+                >
+                    <div class='text-center'>{{ l1_first }}</div>
+                </div>
+                {% for lm in l1_middle %}
+                <div x-on:click="selectedTime = '{{ lm }}'"
+                     class="px-2 py-4 m-1 md:m-0 cursor-pointer leading-tight text-primary border border-gray300 hover:bg-gray100"
+                     :class="selectedTime == '{{ lm }}' ? 'bg-gray100' : ''"
+                >
+                        <div class='text-center'>{{ lm }}</div>
+                </div>
+                {% endfor %}
+                <div x-on:click="selectedTime = '{{ l1_last }}'"
+                     class="px-2 py-4 m-1 md:m-0 cursor-pointer leading-tight text-primary border border-gray300 md:rounded-r-lg hover:bg-gray100"
+                     :class="selectedTime == '{{ l1_last }}' ? 'bg-gray100' : ''"
+                >
+                    <div class='text-center'>{{ l1_last }}</div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap text-xs my-2 md:-space-x-px">
+                <div x-on:click="selectedTime = '{{ l2_first }}'"
+                     :class="selectedTime == '{{ l2_first }}' ? 'bg-gray100' : ''"
+                     class="px-2 py-4 m-1 md:m-0 cursor-pointer leading-tight text-primary border border-gray300 md:rounded-l-lg hover:bg-gray100"
+                >
+                    <div class='text-center'>{{ l2_first }}</div>
+                </div>
+                {% for lm in l2_middle %}
+                <div x-on:click="selectedTime = '{{ lm }}'"
+                     class="px-2 py-4 m-1 md:m-0 cursor-pointer leading-tight text-primary border border-gray300 hover:bg-gray100"
+                     :class="selectedTime == '{{ lm }}' ? 'bg-gray100' : ''"
+                >
+                    <div class='text-center'>{{ lm }}</div>
+                </div>
+                {% endfor %}
+                <div x-on:click="selectedTime = '{{ l2_last }}'"
+                     class="px-2 py-4 m-1 md:m-0 cursor-pointer leading-tight text-primary border border-gray300 md:rounded-r-lg hover:bg-gray100"
+                     :class="selectedTime == '{{ l2_last }}' ? 'bg-gray100' : ''"
+                >
+                    <div class='text-center'>{{ l2_last }}</div>
+                </div>
+            </div>
+            <div class="flex flex-wrap text-xs my-2 md:-space-x-px">
+                <div class="flex flex-wrap text-xs my-2 md:-space-x-px">
+                    <div x-on:click="selectedTime = '{{ l3_first }}'"
+                         class="px-2 py-4 m-1 md:m-0 cursor-pointer leading-tight text-primary border border-gray300 md:rounded-l-lg hover:bg-gray100"
+                         :class="selectedTime == '{{ l3_first }}' ? 'bg-gray100' : ''"
+                    >
+                        <div class='text-center'>{{ l3_first }}</div>
+                    </div>
+                    {% for lm in l3_middle %}
+                    <div x-on:click="selectedTime = '{{ lm }}'"
+                         class="px-2 py-4 m-1 md:m-0 cursor-pointer leading-tight text-primary border border-gray300 hover:bg-gray100"
+                         :class="selectedTime == '{{ lm }}' ? 'bg-gray100' : ''"
+                    >
+                        <div class='text-center'>{{ lm }}</div>
+                    </div>
+                    {% endfor %}
+                    <div x-on:click="selectedTime = '{{ l3_last }}'"
+                         class="px-2 py-4 m-1 md:m-0 cursor-pointer leading-tight text-primary border border-gray300 md:rounded-r-lg hover:bg-gray100"
+                         :class="selectedTime == '{{ l3_last }}' ? 'bg-gray100' : ''"
+                    >
+                        <div class='text-center'>{{ l3_last }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex-none w-4">
+        <div hx-get="{% url 'booking:calendar' last_date.date %}"
+             class="cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" class="w-6 h-6 mt-5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75" />
+            </svg>
+        </div>
+    </div>
+</div>

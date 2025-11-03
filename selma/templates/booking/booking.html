@@ -1,0 +1,260 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block content %}
+
+
+    <div class="container mx-auto p-6"
+         x-data="{'serviceSelection': '{{ service_selection }}',
+                frequency: 'bi-weekly', size: 50, selectedDate: '-',
+                selectedTime: '-', extras: false, loading: false, expanded: true,
+            get frequencyDescription() {
+                if (this.frequency == 'weekly') {
+                    return 'Veckovis'
+                } else if (this.frequency == 'bi-weekly') {
+                    return 'Varannan Vecka'
+                } else if (this.frequency == 'monthly') {
+                    return 'Månadsvis'
+                }
+            },
+            get formValid() {
+                return selectedTime !== ''
+            },
+         }"
+    >
+
+    <!--- Mobile Summary Section --->
+       <div class="absolute left-0 top-0">
+          <div class="md:hidden z-10 fixed inset-x-o bottom-0 min-w-full">
+            {% include 'booking/summary.html' %}
+          </div>
+       </div>
+        <!--- END Mobile Summary Section --->
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-x-8">
+            <section id="schedule" class='md:col-span-2'>
+
+            {% include 'booking/partials/progress.html' %}
+                {% if service_selection == None %}
+                    <div class="border p-4 mt-4 bg-white rounded-md border-gray200 justify-between">
+                        <h6 class="text-xl font-bold">Välj typ av sädning?</h6>
+                        <ul class="flex flex-wrap justify-between mx-auto cursor-pointer mt-4">
+                            <li
+                                class="box-content flex items-center justify-center w-28 h-20 p-2 m-2 border border-gray100 rounded-md hover:border-gray300"
+                                :class="serviceSelection == 'home' ? 'bg-gray100' : ''"
+                                @click="serviceSelection = 'home'"
+                                hx-get="{% url 'booking:summary' %}"
+                                hx-include="input[name='frequency_input'], input[name='size_input'], input[name='service_input']"
+                                hx-swap="none"
+                                >
+                                <p class='font-bold text-sm'>Hemstädning</p>
+                            </li>
+                            <li
+                                class="box-content flex items-center justify-center w-28 h-20 p-2 m-2 border border-gray100 rounded-md hover:border-gray300"
+                                :class="serviceSelection == 'comprehensive' ? 'bg-gray100' : ''"
+                                @click="serviceSelection = 'comprehensive'"
+                                hx-get="{% url 'booking:summary' %}"
+                                hx-include="input[name='frequency_input'], input[name='size_input'], input[name='service_input']"
+                                hx-swap="none"
+                            >
+                                <div class="block">
+                                    <p class='font-bold text-sm text-center py-1'>Storstädning</p>
+                                    <p class='text-gray500 text-xs text-center py-1'>Större typ av städning</p>
+                                </div>
+                            </li>
+                            <li
+                                class="box-content flex items-center justify-center w-28 h-20 p-2 m-2 border border-gray100 rounded-md hover:border-gray300"
+                                :class="serviceSelection == 'move' ? 'bg-gray100' : ''"
+                                @click="serviceSelection = 'move'"
+                                hx-get="{% url 'booking:summary' %}"
+                                hx-include="input[name='frequency_input'], input[name='size_input'], input[name='service_input']"
+                                hx-swap="none"
+                            >
+                                <div class="block">
+                                    <p class='font-bold text-sm text-center py-1'>Flyttstädning</p>
+                                    <p class='text-gray500 text-xs text-center py-1'>Välj denna om du ska flytta</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                {% endif %}
+
+                {#Load default pricing values#}
+                <div hx-get="{% url 'booking:summary' %}"
+                     hx-include="input[name='frequency_input'], input[name='size_input'], input[name='service_input']"
+                     hx-trigger="load"
+                     hx-swap="none"
+                >
+                </div>
+
+                <div class="flex flex-wrap border rounded-md border-gray200 p-6 mt-4 bg-white justify-between max-w-1">
+                    <h6 class="text-xl font-bold basis-1/2 text-primary">Välj abonemang</h6>
+                    <ul class="flex flex-wrap justify-center mx-auto cursor-pointer mt-4">
+                        <li
+                            class="box-content flex items-center justify-center w-28 h-20 p-2 m-2 border border-gray100 rounded-md hover:border-gray300"
+                            :class="frequency == 'weekly' ? 'bg-gray100' : ''"
+                            @click="frequency = 'weekly'"
+                            hx-get="{% url 'booking:summary' %}"
+                            hx-include="input[name='frequency_input'], input[name='size_input'], input[name='service_input']"
+                            hx-swap="none"
+                        >
+                            <div class="block">
+                                <p class='text-primary font-bold text-sm text-center py-1'>Veckovis</p>
+                                <p class='text-gray500 text-xs text-center py-1'>Samma städare varje vecka</p>
+                            </div>
+                        </li>
+                        <li
+                            class="box-content flex items-center justify-center w-28 h-20 p-2 m-2 border border-gray100 rounded-md hover:border-gray300"
+                            :class="frequency == 'bi-weekly' ? 'bg-gray100' : ''"
+                            @click="frequency = 'bi-weekly'"
+                            hx-get="{% url 'booking:summary' %}"
+                            hx-include="input[name='frequency_input'], input[name='size_input'], input[name='service_input']"
+                            hx-swap="none"
+                        >
+                            <div class="block">
+                                <p class='text-primary font-bold text-sm text-center py-1'>Varannan vecka</p>
+                                <p class='text-gray500 text-xs text-center py-1'>Samma städare varje vecka</p>
+                            </div>
+                        </li>
+                        <li
+                            class="box-content flex items-center justify-center w-28 h-20 p-2 m-2 border border-gray100 rounded-md hover:border-gray300"
+                            :class="frequency == 'monthly' ? 'bg-gray100' : ''"
+                            @click="frequency = 'monthly'"
+                            hx-get="{% url 'booking:summary' %}"
+                            hx-include="input[name='frequency_input'], input[name='size_input'], input[name='service_input']"
+                            hx-swap="none"
+                        >
+                            <p class='text-primary font-bold text-sm text-center py-1'>Var 4:e vecka</p>
+                        </li>
+                    </ul>
+                </div>
+
+
+                <div class="border rounded-md border-gray200 p-6 mt-4 bg-white justify-between">
+                    <h6 class="text-xl font-bold text-primary">Ange kvadratmeter</h6>
+                    <div class="flex justify-center space-x-4">
+                        <ul class="inline-flex -space-x-px my-12">
+                            <li @click="size -= 1">
+                                <div class="px-6 py-4 cursor-default ml-0 leading-tight text-gray500 bg-white border border-gray300 rounded-l-lg hover:bg-gray100 hover:text-gray-700">-</div>
+                            </li>
+                            <li>
+                                <input x-model.number="size"
+                                       hx-get="{% url 'booking:summary' %}"
+                                       hx-include="input[name='frequency_input'], input[name='size_input'], input[name='service_input']"
+                                       hx-swap="none"
+                                       hx-trigger="keyup changed delay:500ms"
+                                       name="size_input"
+                                       type="text"
+                                       value=50
+                                       class="px-6 py-4 mb-0 text-center leading-tight text-gray500 bg-white border border-gray300 w-[94px]"
+                                >
+                            </li>
+                            <li @click="size += 1">
+                                <div class="px-6 py-4 cursor-default leading-tight text-gray500 bg-white border border-gray300 rounded-r-lg hover:bg-gray100 hover:text-gray-700">+</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                {# Extras #}
+                <div class="border rounded-md border-gray200 p-4 mt-4 bg-white justify-between max-w-1">
+                    <h6 class="text-xl font-bold text-primary">Är du intresserad av något av följande tilläggstjänster?</h6>
+                    <ul class="flex flex-wrap justify-start mx-auto cursor-pointer mt-4">
+                        <li @click="extras = ! extras"
+                            class='box-content flex flex-col-1 items-center justify-center w-28 h-20 p-2 m-2 border border-gray200 rounded-md hover:border-gray300'
+                            :class="extras ? 'bg-gray100' : ''"
+                        >
+                            <div>
+                                <img src="{% static 'images/oven.svg' %}" alt="oven" height="48px" width="48px" class='mx-auto' />
+                                <p class='text-sm text-center mt-2'>Ugn</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="border rounded-md border-gray200 p-4 mt-4 bg-white justify-between">
+                    <h6 class="text-xl font-bold text-primary">Välj datum och tid för det första städtillfället</h6>
+                    <p class='font-light text-textSubTitle'>Därefter kan ni tillsammans komma överens om den tid som passar er bäst.</p>
+
+                    {# Calendar Object #}
+                    <div id="calendar" hx-get="{% url 'booking:calendar' %}" hx-trigger="load"></div>
+                </div>
+                <form method="POST" action="{% url 'booking:checkout' %}">
+                    {% csrf_token %}
+                    <div class="border rounded-md border-gray200 p-4 mt-4 bg-white justify-between">
+                        <h6 class="text-xl text-primary font-bold">Har du djur?</h6>
+                        <fieldset>
+                            <legend class="sr-only">Animals</legend>
+                            <div class="flex items-center mb-4 mt-4">
+                                <input id="country-option-1" type="radio" name="pets" value="true" class="w-4 h-4 border-gray300 focus:ring-2 focus:ring-gray500">
+                                <label for="country-option-1" class="block ml-2 text-sm font-medium text-primary">Ja</label>
+                            </div>
+                            <div class="flex items-center mb-4">
+                                <input id="country-option-2" type="radio" name="pets" value="false" class="w-4 h-4 border-gray300 focus:ring-2 focus:ring-gray500" checked>
+                                <label for="country-option-2" class="block ml-2 text-sm font-medium text-primary">Nej</label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="border rounded-md border-gray200  p-4 mt-4 bg-white">
+                        <fieldset>
+                            <legend class="sr-only">Confirm</legend>
+                            <div class="flex items-center mb-4">
+                                <input id="checkbox-1" type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500" required></input>
+                                <label for="checkbox-1" class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300">Jag godkänner <Link href="terms/" class="text-blue-600 hover:underline dark:text-blue-500">terms and conditions</Link>.</label>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="border rounded-md border-gray200 p-12 mt-4 bg-white">
+                        <button
+                                class='p-1 px-6 drop-shadow-sm text-white w-full h-16 text-center rounded-md md:block'
+                                :class="(selectedTime == '-' || selectedDate == '-') ? 'bg-gray100' : 'bg-primary hover:bg-primaryLight'"
+                                x-bind:disabled="(selectedTime == '-' || selectedDate == '-')"
+
+                        >
+                            <svg x-show="loading" role="status" class="inline w-4 h-4 mr-3 text-gray-200 animate-spin" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
+                                <path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="#1C64F2"/>
+                            </svg>
+                            Fortsätt
+                        </button>
+                    </div>
+                    <input hidden x-model="frequency", name="frequency_input">
+                    <input hidden x-model="serviceSelection", name="service_input">
+                    <input hidden x-model="extras", name="oven_input">
+                    <input hidden x-model="size", name="size">
+                    <input hidden required x-model="selectedDate", name="d">
+                    <input hidden required x-model="selectedTime", name="t">
+                    <input hidden name="zip" value="{{ zip }}">
+                    <input hidden name="city"value="{{ city }}">
+                </form>
+            </section>
+
+
+            {# Non Mobile Summary #}
+            <div class="">
+                <div class="hidden md:block h-1/2 sticky top-0">
+                {% include 'booking/summary.html' %}
+                </div>
+            </div>
+
+            {% comment %}<div id="toast-default" class="flex items-center mt-8 w-full p-4 text-gray500 bg-white rounded-lg shadow" role="alert">
+                <div class="inline-flex items-center justify-center flex-shrink-0 w-8 h-8 text-blue-500 bg-blue-100 rounded-lg dark:bg-blue-800 dark:text-blue-200">
+                    <svg aria-hidden="true" class="w-5 h-5" fill="#dc2626" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span class="sr-only">Fire icon</span>
+                </div>
+                <div class="ml-3 text-sm font-normal">Välj städtjänst.</div>
+                <button
+                        type="button"
+                        class="ml-auto -mx-1.5 -my-1.5 bg-white text-gray-400 hover:text-gray-900 rounded-lg focus:ring-2 focus:ring-gray-300 p-1.5 hover:bg-gray-100 inline-flex h-8 w-8 dark:text-gray-500 dark:hover:text-white dark:bg-gray-800 dark:hover:bg-gray-700"
+                        aria-label="Close">
+                    <span class="sr-only">Close</span>
+                    <svg aria-hidden="true" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                </button>
+            </div>{% endcomment %}
+        </div>
+    </div>
+{% endblock %}

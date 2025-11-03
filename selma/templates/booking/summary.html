@@ -1,0 +1,106 @@
+{% load static %}
+{% load booking_extras %}
+
+
+<div class="bg-white px-4 pt-2 border rounded-md border-gray200 touch-pan-y">
+    <!--- Mobile Expand Button --->
+    <div x-on:click="expanded = ! expanded" class="flex mx-auto justify-center md:hidden bg-gray200 rounded">
+        <div class="w-1/2 text-xs text-center font-light">
+            <span x-show="expanded" class="text-center">Klicka för att minimera</span>
+            <span x-show="! expanded" class="text-center">Klicka för att expandera</span>
+        </div>
+    </div>
+    <!--- END Mobile Expand Button --->
+    <!---<h6 class='text-xl my-4 font-bold' :class="expanded ? 'block': 'hidden'">Summering</h6> --->
+
+    <div class="grid grid-col-1">
+        <div class='container flex flex-row mx-auto justify-between mt-2' :class="expanded ? 'block': 'hidden'">
+            <div class="flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z" />
+                </svg>
+                <p class='ml-4 text-primary'>Intro Rabatt</p>
+            </div>
+            <div>
+                <p id="discount" class='text-right font-light text-primary'>{{ discount }}</p>
+            </div>
+        </div>
+        <div class='container flex flex-row mx-auto justify-between mt-2'
+             :class="expanded ? 'block': 'hidden'"
+        >
+            <div class="flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                </svg>
+                <p class='ml-4 font-light text-primary' x-text="frequencyDescription">
+                    {% if frequency != None %}
+                    {{ frequency|frequency_description }}
+                    {% endif %}
+                </p>
+            </div>
+            <div>
+                <p class='flex text-right font-light text-primary'>Kostnad:&nbsp <span id="price-per-occasion"></span><span class="text-right ml-1">kr</span></p>
+                <p class="text-xs text-gray400 text-right">per tillfälle inkl. moms</p>
+                <p class="flex text-xs text-red400 text-right mt-1">Pris per timme:&nbsp <span id="price-per-hour"></span> kr</p>
+            </div>
+        </div>
+        <div class="flex mt-2"
+             :class="expanded ? 'block': 'hidden'"
+        >
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+            </svg>
+            <p class='ml-4 font-light text-primary'>
+                {% if service_selection != None %}
+                {{ service_selection|service_description }}
+                {% else %}
+                    <span x-text="serviceSelection"></span>
+                {% endif %}
+            </p>
+        </div>
+        <div x-show="extras" class="flex mt-2 ml-4">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            <p class='ml-4 font-light text-primary' x-show="extras">Ugn</p>
+        </div>
+        <div class='flex mt-2'
+             :class="expanded ? 'block': 'hidden'"
+        >
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" class="w-6 h-6">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <p class='ml-4 font-light text-primary'><span x-text="size"></span> kvm av städning</p>
+        </div>
+        <div class="flex mt-2"
+             :class="expanded ? 'block': 'hidden'"
+        >
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" class="w-6 h-6">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5m-9-6h.008v.008H12v-.008zM12 15h.008v.008H12V15zm0 2.25h.008v.008H12v-.008zM9.75 15h.008v.008H9.75V15zm0 2.25h.008v.008H9.75v-.008zM7.5 15h.008v.008H7.5V15zm0 2.25h.008v.008H7.5v-.008zm6.75-4.5h.008v.008h-.008v-.008zm0 2.25h.008v.008h-.008V15zm0 2.25h.008v.008h-.008v-.008zm2.25-4.5h.008v.008H16.5v-.008zm0 2.25h.008v.008H16.5V15z" />
+            </svg>
+            <p class='ml-4 font-light text-primary'>
+                <span class="font-bold" x-text="selectedDate"></span>
+                <span class="font-bold" x-text="selectedTime"></span>
+            </p>
+        </div>
+        <div class='mt-2'
+             :class="expanded ? 'block': 'hidden'"
+        >
+            <p class="text-xs text-gray500 font-thin">Upprepas: <span x-text="frequencyDescription">
+                {% if frequency != None %}
+                    {{ frequency|frequency_description }}
+                    {% endif %}
+            </span></p>
+        </div>
+        <div class="flex mt-2 border-t border-gray400 py-2 justify-between">
+            <div>
+                <h6 class='text-xl uppercase font-bold'>Total efter RUT</h6>
+                <p class='text-xs text-gray500 align-bottom'>Din månadsfakturering</p>
+            </div>
+            <div class="flex justify-end space-x-2">
+                <h6 class='text-xl font-bold' id="price">?</h6>
+                <h6 class='text-xl' id="currency"> kr</h6>
+            </div>
+        </div>
+    </div>
+</div>
